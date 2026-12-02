@@ -1,0 +1,8 @@
+# lancs-teaching
+This repository is intended for public use. It includes personal study notes and the active remodeling of workshops for the undergraduate SCC module "Digital Systems" at Lancaster University, Leipzig.
+
+## About
+This repository contains educational materials, including tasks, exercises, and example solutions, tailored to the Lancaster (lancs) curriculum. The content is intended to provide practical, hands-on experience with the topics covered in SCC modules.
+
+## Data Release
+All content is provided as-is. Overhauled workshop content is considered property of Lancaster Leipzig GmbH, Leipzig HRB 37316, with appropriate intellectual property accreditation to Ali Abdou.
