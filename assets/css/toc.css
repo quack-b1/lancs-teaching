@@ -1,0 +1,50 @@
+.page-with-toc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 2rem;
+  align-items: start;
+}
+
+.page-toc {
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
+
+.page-toc ul {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.page-toc li {
+  margin: 0.4rem 0;
+}
+
+.page-toc .toc-subheading {
+  padding-left: 1rem;
+  font-size: 0.85em;
+}
+
+.page-toc a {
+  text-decoration: none;
+}
+
+.page-toc a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .page-with-toc {
+    grid-template-columns: 1fr;
+  }
+
+  .page-toc {
+    position: static;
+    max-height: none;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 1rem;
+  }
+}
