@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     clearTimeout(statusTimer);
     statusTimer = setTimeout(() => {
       status.textContent = "";
-    }, 2500);
+    }, 2000);
   }
 
   button.addEventListener("click", async () => {
