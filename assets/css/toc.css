@@ -23,7 +23,8 @@
   margin: 0.4rem 0;
 }
 
-.page-content-main p + h1 {
+.page-content-main p + h1,
+.page-content-main h3 + h1 {
   margin-top: 2.5rem;
 }
 
