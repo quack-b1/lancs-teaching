@@ -1,4 +1,9 @@
+title: lancs-teaching
+url: https://lancs.aliabdou.de
+theme: minima
+baseurl: ""
+
 header_pages:
   - index.md
   - digs/index.md
-  - software/index.md
+#  - software/index.md

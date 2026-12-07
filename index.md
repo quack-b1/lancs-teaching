@@ -7,6 +7,6 @@ title: Lancaster Teaching Notes
 
 Public study notes and workshop materials for Lancaster University Leipzig.
 
-- [Digital Systems](/digs/)
-- [Software](/software/)
-- [NotebookLM notes](/notes/)
+- [LZSCC.131 – Digital Systems](/digs/)
+
+[//]: # (- [Software]&#40;/software/&#41;)
