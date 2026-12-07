@@ -1,3 +1,4 @@
+[![pages-build-deployment](https://github.com/quack-b1/lancs-teaching/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/quack-b1/lancs-teaching/actions/workflows/pages/pages-build-deployment)
 # lancs-teaching
 This repository is intended for public use. It includes personal study notes and the active remodeling of workshops for the undergraduate SCC module "Digital Systems" at Lancaster University, Leipzig.
 
