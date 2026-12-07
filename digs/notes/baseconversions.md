@@ -2,7 +2,7 @@
 layout: page
 title: Number Base Conversions
 permalink: /digs/notes/base-conversions/
-weight: 1
+weight: 5
 ---
 
 # Decimal to Binary

@@ -2,7 +2,7 @@
 layout: page
 title: Bookworm Concepts
 permalink: /digs/notes/bookworm/
-weight: 50
+weight: 1
 ---
 
 Bookworm concepts are theoretical components of the module that have been and will be assessed during the exam. These concepts are directly related to the physical implementation of digital circuits, though they are assessed through your theoretical and general understanding of *how* the physical implementation works. There are also some aspects that are purely theoretical and not physically assessed in SCC.131, such as the von Neumann and Harvard CPU architectures.
