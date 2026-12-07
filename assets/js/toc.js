@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const toc = document.querySelector("#page-toc");
   if (!article || !toc) return;
 
-  const headings = article.querySelectorAll("h1, h2");
+  const headings = article.querySelectorAll("h1:not(.page-title), h2");
   if (!headings.length) {
     document.querySelector(".page-toc")?.remove();
     return;
