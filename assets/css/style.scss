@@ -6,3 +6,30 @@
 .wrapper {
   max-width: 1000px;
 }
+
+.site-footer-content {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr);
+  gap: 2rem;
+}
+
+.site-footer-copyright p,
+.site-footer-disclaimer p {
+  margin-bottom: 0.75rem;
+}
+
+.site-footer-disclaimer {
+  font-size: 0.85rem;
+}
+
+.site-footer-disclaimer h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  .site-footer-content {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
