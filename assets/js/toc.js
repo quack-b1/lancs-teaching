@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const toc = document.querySelector("#page-toc");
   if (!article || !toc) return;
 
-  const headings = article.querySelectorAll("h2, h3");
+  const headings = article.querySelectorAll("h1, h2");
   if (!headings.length) {
     document.querySelector(".page-toc")?.remove();
     return;
@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const item = document.createElement("li");
-    if (heading.tagName === "H3") item.classList.add("toc-subheading");
+    if (heading.tagName === "H2") item.classList.add("toc-subheading");
 
     const link = document.createElement("a");
     link.href = `#${heading.id}`;
