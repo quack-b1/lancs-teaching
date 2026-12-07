@@ -2,6 +2,11 @@
 layout: home
 title: Home
 ---
+<button class="copy-site-link" id="copy-site-link" type="button" data-share-url="{{ '/' | absolute_url }}" aria-label="Copy link to this site">
+  <img src="https://img.shields.io/badge/Copy_link_to_this_site-blue?logo=telegram&logoColor=white" alt="Copy link to this site">
+</button>
+<span id="copy-site-status" role="status" aria-live="polite"></span>
+<script src="{{ '/assets/js/share-site.js' | relative_url }}" defer></script>
 
 Public study notes and workshop materials for Lancaster University Leipzig.
 
@@ -9,8 +14,7 @@ Public study notes and workshop materials for Lancaster University Leipzig.
 
 [//]: # (- [Software](/software/))
 
-<button class="copy-site-link" id="copy-site-link" type="button" data-share-url="{{ '/' | absolute_url }}" aria-label="Copy link to this site">
-  <img src="https://img.shields.io/badge/Copy_link_to_this_site-blue?logo=telegram&logoColor=white" alt="Copy link to this site">
-</button>
-<span id="copy-site-status" role="status" aria-live="polite"></span>
-<script src="{{ '/assets/js/share-site.js' | relative_url }}" defer></script>
+
+Want to learn about the code that makes this site work? Check out the [source code](https://github.com/quack-b1/lancs-teaching).
+
+Interested in the person who built this site? Check out my profile [![quack-b1](https://img.shields.io/badge/github-quack--b1-green?logo=github)](https://github.com/quack-b1) and [![quack-b1](https://img.shields.io/badge/portfolio-website-red?logo=github)](https://quack-b1.github.io).
