@@ -1,0 +1,10 @@
+title: Lancaster Teaching Notes
+description: Study notes and workshop materials from Lancaster University Leipzig
+baseurl: /lancs-teaching
+url: https://quack-b1.github.io
+markdown: kramdown
+theme: minima
+
+header_pages:
+  - index.md
+  - notes/index.md
