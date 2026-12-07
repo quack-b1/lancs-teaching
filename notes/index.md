@@ -6,6 +6,6 @@ permalink: /notes/
 
 # Notes
 
-NotebookLM notes and supplementary study material.
+General study notes are kept outside the module directories.
 
 - [Example note](/notes/example-note/)

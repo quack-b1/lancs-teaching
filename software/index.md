@@ -6,8 +6,16 @@ permalink: /software/
 
 # Software
 
-Software study notes and resources.
+{% assign module_notes = site.pages | where_exp: "page", "page.path contains 'software/notes/'" | sort: "title" %}
 
-## Sections
+{% if module_notes.size > 0 %}
+## Notes
 
-Add content and links to software pages here.
+{% for note in module_notes %}
+- [{{ note.title | default: note.name }}]({{ note.url | relative_url }})
+{% endfor %}
+{% else %}
+No notes have been added yet.
+
+Add Markdown files to `software/notes/` to publish them under `/software/notes/`.
+{% endif %}

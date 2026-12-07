@@ -1,12 +1,4 @@
-title: Lancaster Teaching Notes
-description: Study notes and workshop materials from Lancaster University Leipzig
-url: https://lancs.aliabdou.de
-baseurl: ""
-markdown: kramdown
-theme: minima
-
 header_pages:
   - index.md
   - digs/index.md
   - software/index.md
-  - notes/index.md

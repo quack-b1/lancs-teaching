@@ -6,8 +6,16 @@ permalink: /digs/
 
 # Digital Systems
 
-Notes and resources for the Digital Systems course.
+{% assign module_notes = site.pages | where_exp: "page", "page.path contains 'digs/notes/'" | sort: "title" %}
 
-## Sections
+{% if module_notes.size > 0 %}
+## Notes
 
-Add content and links to workshop pages here.
+{% for note in module_notes %}
+- [{{ note.title | default: note.name }}]({{ note.url | relative_url }})
+{% endfor %}
+{% else %}
+No notes have been added yet.
+
+Add Markdown files to `digs/notes/` to publish them under `/digs/notes/`.
+{% endif %}
