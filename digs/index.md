@@ -4,9 +4,10 @@ title: Digital Systems
 permalink: /digs/
 ---
 
-# Digital Systems
 
-{% assign module_notes = site.pages | where_exp: "page", "page.path contains 'digs/notes/'" | sort: "title" %}
+{% assign module_notes = site.pages
+    | where_exp: "page", "page.path contains 'digs/notes/'"
+    | sort: "weight" %}
 
 {% if module_notes.size > 0 %}
 ## Notes
