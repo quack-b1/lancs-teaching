@@ -3,6 +3,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const status = document.querySelector("#copy-site-status");
   if (!button) return;
 
+  let statusTimer;
+
+  function showTemporaryStatus(message) {
+    if (!status) return;
+
+    status.textContent = message;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => {
+      status.textContent = "";
+    }, 2500);
+  }
+
   button.addEventListener("click", async () => {
     const url = button.dataset.shareUrl;
 
@@ -22,9 +34,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!copied) throw new Error("Clipboard copy failed");
       }
 
-      if (status) status.textContent = "Site link copied to clipboard.";
-    } catch (error) {
-      if (status) status.textContent = "Could not copy the link. Please copy it from the address bar.";
+      showTemporaryStatus("Site link copied to clipboard.");
+    } catch {
+      showTemporaryStatus("Could not copy the link. Please copy it from the address bar.");
     }
   });
 });
