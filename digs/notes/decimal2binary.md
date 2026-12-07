@@ -86,4 +86,4 @@ Use the binary conversion chart, which you should know by heart
 
 
 #  Hexadecimal to Octal
-> Convert to binary, then to octal using the above steps
+Convert to binary, then to octal using the above steps
