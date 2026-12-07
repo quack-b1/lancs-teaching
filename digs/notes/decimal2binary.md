@@ -6,6 +6,8 @@ weight: 1
 ---
 
 # Decimal to Binary
+***
+
 ## Step 1: Divide by 2 and note Remainder
 
 Take 56 for example.
@@ -34,13 +36,15 @@ Take 56 for example.
 
 111000 = `0011 1000`
 
+
 # Binary to Hexadecimal
+***
 
 ## Step 1: Separate by bytes
 
 Take 56 for example, where 56 = 0b111000
 
-111000 = 0011 1000
+111000 = `0011 1000`
 
 ## Step 2: Convert each group of 4
 
@@ -56,7 +60,9 @@ Use the binary conversion chart, which you should know by heart
 
 ### `0x` is the identifier for hexadecimal numbers
 
+
 # Binary to Octal
+***
 
 ## Step 1: Separate by octals
 
@@ -78,5 +84,7 @@ Use the binary conversion chart, which you should know by heart
 
 ### `0o` is the identifier for octal numbers
 
+
 #  Hexadecimal to Octal
+***
 > Convert to binary, then to octal using the above steps
