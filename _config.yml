@@ -6,4 +6,4 @@ baseurl: ""
 header_pages:
   - index.md
   - digs/index.md
-#  - software/index.md
+  - software-design/index.md
