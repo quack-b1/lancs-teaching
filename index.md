@@ -16,7 +16,7 @@ title: Home
 Public study notes and workshop materials for Lancaster University Leipzig.
 
 - [LZSCC.131 – Digital Systems](/digs/)
-- [LZSCC.211 – Software Design](/software-design/))
+- [LZSCC.211 – Software Design](/software-design/)
 
 
 Want to learn about the code that makes this site work? Check out the [source code](https://github.com/quack-b1/lancs-teaching).
