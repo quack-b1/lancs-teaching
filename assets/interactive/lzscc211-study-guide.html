@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LZSCC.211 Software Design: Study Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f4;--surface:#fff;--ink:#14232e;--mute:#5a6b77;--line:#cfd9df;--acc:#1b6b88;--acc-ink:#fff;--warn:#fff3d6;--warn-ink:#6b4a00;--ok:#1d7a4a;--bad:#b3362b;--okbg:#e2f3ea;--badbg:#f9e4e1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a21;--surface:#17252e;--ink:#e6eef2;--mute:#9db0bb;--line:#2b3d48;--acc:#5bb8d8;--acc-ink:#07202b;--warn:#3a2f10;--warn-ink:#f1d48a;--ok:#6fd49b;--bad:#f08a7f;--okbg:#14352a;--badbg:#3b1d1a}}
+:root[data-theme="dark"]{--bg:#0f1a21;--surface:#17252e;--ink:#e6eef2;--mute:#9db0bb;--line:#2b3d48;--acc:#5bb8d8;--acc-ink:#07202b;--warn:#3a2f10;--warn-ink:#f1d48a;--ok:#6fd49b;--bad:#f08a7f;--okbg:#14352a;--badbg:#3b1d1a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif}
+h1,h2,h3,button,.tabs{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+header{max-width:960px;margin:0 auto;padding:28px 20px 8px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 14px;max-width:62ch}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;max-width:420px}
+.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.plabel{font:14px Archivo,sans-serif;color:var(--mute);margin-top:6px}
+.tabs{max-width:960px;margin:12px auto 0;padding:0 20px;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;font-size:15px;font-weight:500;color:var(--mute);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc);font-weight:700}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:960px;margin:0 auto;padding:20px}
+.wk{display:grid;grid-template-columns:210px 1fr;gap:24px}
+@media(max-width:720px){.wk{grid-template-columns:1fr}}
+.wlist{display:flex;flex-direction:column;gap:6px}
+@media(max-width:720px){.wlist{flex-direction:row;overflow-x:auto}}
+.wlist button{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:9px 12px;font-size:15px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.wlist button[aria-current=true]{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
+.wlist .d{color:var(--ok);font-weight:700}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:22px}
+h2{font-size:24px;margin:0 0 12px}
+h3{font-size:17px;margin:20px 0 8px}
+ul{padding-left:20px;margin:0}li{margin:7px 0}
+.trap{background:var(--warn);color:var(--warn-ink);border-radius:6px;padding:12px 14px;margin:16px 0}
+.btn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:6px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.ans{margin-top:10px;padding:10px 14px;border-left:4px solid var(--acc);background:var(--bg)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:620px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-family:Archivo,sans-serif}
+.fc{min-height:210px;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:20px;width:100%;color:var(--ink)}
+.fc small{display:block;color:var(--mute);font:14px Archivo,sans-serif;margin-top:10px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:8px 0;font:inherit;font-size:16px;color:var(--ink);cursor:pointer}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.chk input{margin-top:7px;width:18px;height:18px}
+.meta{color:var(--mute);font:14px Archivo,sans-serif}
+pre{background:var(--bg);padding:12px;border-radius:6px;overflow-x:auto;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>LZSCC.211 Software Design: study guide</h1>
+<p class="sub">Weeks 1–7 plus the Jamanon in-class exercise. Work through each week, compare the patterns, then test yourself.</p>
+<div class="prog"><i id="bar"></i></div>
+<div class="plabel" id="plabel"></div>
+</header>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+<main id="main"></main>
+
+<script>
+const weeks=[
+{t:"Requirements",pts:["A requirement states what the System Under Development should do and the constraints on it. It scopes the project, acts as a contract, and drives verification and validation.","Stakeholders: end users, managers and staff, engineers, and external bodies such as regulators. Their needs often conflict (Mary’s Smart Home: privacy vs GDPR reporting vs a €15,000 budget cap).","Functional requirements describe services. Non-functional requirements describe measurable qualities: product, organisational and external.","IEEE 830 style: SHALL means mandatory, SHOULD means desirable. Every requirement must be testable and avoid design details."],trap:"“Fast” and “user-friendly” are never acceptable. Attach a metric, e.g. “available at least 23.5 hours daily”.",q:"Why is “The system should be secure” a poor requirement?",a:"It is vague and untestable, and it uses SHOULD for something that is probably mandatory. Rewrite it with SHALL and a verifiable criterion, such as GDPR-compliant storage and transmission."},
+{t:"Use cases",pts:["A use case model has a diagram (system boundary, actors outside, verb–noun ovals inside, solid lines) and textual descriptions.","Primary actor has the goal. Secondary actor helps the system achieve it.","Work at Sea and Fish level (Create Account, Login). Never decompose into UI clicks or chain use cases like a flowchart.","Alternatives still reach the postcondition. Exceptions fail to reach it. Keep the main success scenario linear, with no if/else."],trap:"«include» is mandatory and points Base → Included. «extend» is optional and points Extension → Base.",q:"Checkout optionally applies a discount code. Which stereotype, and which way does the arrow point?",a:"«extend». The dashed arrow goes from Apply Discount Code to Checkout."},
+{t:"UML class diagrams",pts:["Three perspectives: conceptual, specification, implementation. A class box has name, attributes (visibility name : type) and operations.","Association: solid line, classes communicate (often a method parameter). Aggregation: empty diamond, part outlives whole (passed into constructor). Composition: filled diamond, part dies with whole (created inside).","Generalisation: solid line, empty triangle, derived → parent (extends). Realisation: dashed line, empty triangle, class → interface (implements).","Grammatical approach: nouns become classes and attributes, verbs become operations. Abstract classes and methods are in italics."],trap:"Prefer composition over implementation inheritance. Inherit only when you reuse all parent methods and add more.",q:"How does Java code show Composition rather than Aggregation?",a:"The whole creates its parts internally (rooms.add(new Room(size))). In Aggregation the parts are created elsewhere and passed in."},
+{t:"SOLID",pts:["Goal: lower coupling and higher cohesion, avoiding rigid, fragile and immobile designs.","SRP: one module answers to one actor (Employee split into PayCalculator, HourReporter, EmployeeSaver).","OCP: open for extension, closed for modification (CalculatorOperation interface; Vet.check(Animal)).","LSP: subtypes must be substitutable (Square is not a Rectangle in OOP; both implement Shape).","ISP: clients should not depend on methods they do not use (split FileServer into Admin and Client interfaces).","DIP: depend on abstractions, not concretions (Person → Database interface, not MySQL)."],trap:"SRP is about actors and reasons to change, not “one method per class”.",q:"Why do DIP violations usually cause OCP violations too?",a:"If a class depends directly on concrete types, adding a new concrete type means editing that class, which breaks “closed for modification”."},
+{t:"Patterns I",pts:["Observer (behavioural): Subject keeps a list of Observers with addObserver, removeObserver and notifyObservers. Observers implement notify(). Gives loose coupling and runtime subscribe/unsubscribe.","Adapter (structural): converts Adaptee’s interface into the Target the Client expects. Class Adapter extends Adaptee. Object Adapter holds an Adaptee reference.","Use an Object Adapter when Target is an abstract class (single inheritance) or you need to cover all Adaptee subclasses.","Template Method (behavioural): a final method in an abstract class fixes the algorithm skeleton, subclasses implement the protected abstract steps. Hollywood Principle: don’t call us, we’ll call you."],trap:"In the SmartFridge example the subject only notifies observers whose notification code matches.",q:"What makes the template method “final” important?",a:"It locks the algorithm’s order so subclasses can customise steps but not change the structure."},
+{t:"Patterns II",pts:["Proxy (structural): Proxy and RealSubject share one Subject interface. Variants: remote, virtual (create on demand), protection (access checks, e.g. only Han Solo may fly).","Builder (creational): Director runs the steps in order, Abstract Builder declares the steps, Concrete Builders vary the parts, Product is the result.","Flyweight (structural): split state into intrinsic (shared, cached in a FlyweightFactory) and extrinsic (supplied by the client per call). 1,000 birds, at most 5 objects."],trap:"Proxy keeps the same interface. Adapter changes it.",q:"In Flyweight, where does extrinsic state live?",a:"With the client, passed as arguments to the flyweight’s method call."},
+{t:"Architecture",pts:["Five design stages: architecture, interfaces, components, data structures, algorithms.","Box-and-line diagrams: boxes are sub-systems, nesting shows decomposition (keep to two levels), arrows show data or control flow.","7 steps: read the description, list functions, group them, assign sub-systems, decompose if needed, link sub-systems (add a Controller if needed), define interfaces.","Ball-and-socket: ball = provided interface, socket = required interface. Document each interface’s name, operations, exceptions and optional service quality."],trap:"Push vs pull: if Sensor pushes events, Controller provides the ball. If Controller queries, Sensor provides it.",q:"Who holds the socket for ISiren in the Alarm System?",a:"The Controller. It requires ISiren and calls activate(). Siren provides the ball."},
+{t:"Jamanon prep",pts:["Task 1: check the code against FR1–FR9 and cite the exact class, method or output.","Task 2: draw the existing design faithfully, not the fixed one.","Task 3: explain what breaks when a recipient is added, and name two SOLID violations (OCP and DIP).","Task 4: redesign with Observer. See the Jamanon tab for the full checklist."],trap:"Double-check arrowheads, dashed vs solid lines, multiplicities and method signatures.",q:"Which two SOLID principles does DeliveryTruck most clearly violate?",a:"OCP (adding a recipient forces edits to DeliveryTruck) and DIP (it depends on concrete ParcelLocker and Warehouse)."}
+];
+const patterns=[
+["Observer","Behavioural","One-to-many notifications to dynamic subscribers","Subject, ConcreteSubject, Observer, ConcreteObserver"],
+["Adapter","Structural","Make incompatible interfaces work together","Client, Target, Adapter, Adaptee"],
+["Template Method","Behavioural","Fixed algorithm skeleton, varying steps","Abstract class with final template method, subclasses"],
+["Proxy","Structural","Control access (remote, virtual, protection)","Client, Subject, Proxy, RealSubject"],
+["Builder","Creational","Step-by-step construction of complex objects","Director, AbstractBuilder, ConcreteBuilder, Product"],
+["Flyweight","Structural","Save memory by sharing common state","Client, FlyweightFactory, Flyweight"]];
+const frs=["FR1 Three states via the DeliveryState enum","FR2 Initial state is AT_WAREHOUSE","FR3/FR4 ParcelLocker and Warehouse notified on every state change","FR5 Notification carries the new state","FR6 No notification when the state is unchanged","FR7/FR8 Subscribe and unsubscribe at runtime","FR9 Multiple instances of a component type can all be notified"];
+const tasks=[
+["Task 1: requirements analysis","Test each FR against the code. Look for a missing initial state (FR2), a missing if (newState != this.state) check (FR6), and single hardcoded recipient fields instead of collections (FR7–FR9)."],
+["Task 2: existing class diagram","Draw what exists: every class, the enum, attributes with visibility and type, public methods with parameter and return types, relationships and multiplicities."],
+["Task 3: design analysis","Adding a StatusDisplay means a new field, constructor or setter, and notification logic in DeliveryTruck. It is tightly coupled, rigid and fragile. Cite OCP and DIP with code references."],
+["Task 4: Observer redesign","Subject interface: addObserver, removeObserver, notifyObservers. Observer interface: update(DeliveryState). DeliveryTruck holds a collection and notifies only on a real change. ParcelLocker, Warehouse and StatusDisplay implement Observer."]];
+const cards=[["Actor","External user or system that interacts with the system. Primary has the goal, secondary assists."],["Aggregation","“Has-a” with an empty diamond. The part can exist without the whole."],["Composition","Strong “has-a” with a filled diamond. The part cannot exist without the whole."],["Cohesion","How focused a class is on one task. Higher is better."],["Coupling","Interdependence between classes. Lower is better."],["DIP","Source code dependencies refer to abstractions, not concretions."],["OCP","Open for extension, closed for modification."],["SRP","A module is responsible to one, and only one, actor."],["LSP","Subtypes must be substitutable for their base types without changing behaviour."],["ISP","A client should not depend on methods it does not use."],["Rigid / fragile / immobile","Hard to change / breaks in unexpected places / cannot be reused."],["Intrinsic vs extrinsic state","Shared and cached by the factory / unique and supplied by the client."],["Ball and socket","Ball = provided interface. Socket = required interface."],["SHALL vs SHOULD","Mandatory vs desirable."],["Realisation","Class implements an interface: dashed line, empty triangle."],["Generalisation","“Is-a” inheritance: solid line, empty triangle."]];
+const quiz=[
+["Which fix makes “The Mentcare system shall be fast and user-friendly” a valid requirement?",["Replace SHALL with SHOULD","Add measurable SHALL criteria, e.g. response time or task completion rate","Move it to the design section","Remove it"],1,"Vague adjectives can’t be validated. Use concrete metrics."],
+["Checkout optionally includes Apply Discount Code. What do you draw?",["«include», Checkout → Apply Discount Code","«include», Apply Discount Code → Checkout","«extend», Apply Discount Code → Checkout","«extend», Checkout → Apply Discount Code"],2,"Optional behaviour uses «extend», pointing from the extension to the base."],
+["Alternative flow vs Exception flow?",["Alternatives fail, exceptions succeed","Alternatives still meet the postconditions, exceptions cannot","They are the same","Exceptions are optional"],1,"Alternatives are other routes to the goal. Exceptions are failure paths."],
+["How does Composition differ from Aggregation in Java?",["Composition uses interfaces","The whole creates its parts internally","Parts are passed to the constructor","Composition has no fields"],1,"Composition: rooms.add(new Room(size)) inside House."],
+["Why does Square extends Rectangle break LSP?",["Squares have no area","A caller expecting independent width and height is surprised","Java forbids it","Rectangle is abstract"],1,"Redesign with both implementing a Shape interface."],
+["UserClient depends on FileServer.changePermission() but never calls it. Which principle?",["SRP","OCP","ISP","LSP"],2,"Interface Segregation: split into Admin and Client interfaces."],
+["When must you use an Object Adapter?",["When Target is an abstract class","When Target is an interface only","Never","When Adaptee is final only"],0,"Single inheritance stops the adapter extending both Target and Adaptee."],
+["Proxy vs Adapter?",["Proxy keeps the same interface, Adapter converts one","They are identical","Adapter keeps the same interface","Proxy is creational"],0,"A proxy stands in for the real subject using the same interface."],
+["In the AngryBirds Flyweight example, the bird colour is…",["Extrinsic state","Intrinsic state","Neither","The client"],1,"Shared, cached colours are intrinsic. Coordinates would be extrinsic."],
+["In a ball-and-socket diagram the ball is…",["A required interface","A provided interface","A class","An exception"],1,"Ball provides, socket requires."]];
+
+const $=s=>document.querySelector(s);
+let S={tab:"weeks",wk:0,done:[],fc:0,fcFlip:false,fcKnown:[],qi:0,qscore:0,qans:null,qdone:false,fr:[]};
+try{const r=localStorage.getItem("lz211");if(r)Object.assign(S,JSON.parse(r),{fcFlip:false,qi:0,qscore:0,qans:null,qdone:false})}catch(e){}
+function save(){try{localStorage.setItem("lz211",JSON.stringify({done:S.done,fcKnown:S.fcKnown,fr:S.fr,wk:S.wk}))}catch(e){}}
+const tabs=[["weeks","Weeks"],["patterns","Patterns"],["jamanon","Jamanon"],["cards","Flashcards"],["quiz","Quiz"]];
+function prog(){const n=S.done.length+S.fcKnown.length/ cards.length;const pct=Math.round((S.done.length/weeks.length)*100);$("#bar").style.width=pct+"%";$("#plabel").textContent=S.done.length+" of "+weeks.length+" weeks done, "+S.fcKnown.length+" of "+cards.length+" flashcards known"}
+function render(){
+$("#tabs").innerHTML=tabs.map(([k,l])=>`<button role="tab" aria-selected="${S.tab==k}" data-t="${k}">${l}</button>`).join("");
+const m=$("#main");
+if(S.tab=="weeks"){const w=weeks[S.wk],d=S.done.includes(S.wk);
+m.innerHTML=`<div class="wk"><div class="wlist">${weeks.map((x,i)=>`<button data-w="${i}" ${i==S.wk?'aria-current="true"':''}>Week ${i+1}: ${x.t} ${S.done.includes(i)?'<span class="d">✓</span>':''}</button>`).join("")}</div>
+<div class="panel"><h2>Week ${S.wk+1}: ${w.t}</h2><ul>${w.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
+<div class="trap"><b>Exam trap.</b> ${w.trap}</div>
+<h3>Check yourself</h3><p>${w.q}</p><button class="btn alt" id="rev">Show answer</button><div id="ans"></div>
+<div class="row"><button class="btn" id="done">${d?"Mark as not done":"Mark week as done"}</button></div></div></div>`;
+$("#rev").onclick=()=>{$("#ans").innerHTML=`<div class="ans">${w.a}</div>`;$("#rev").hidden=true};
+$("#done").onclick=()=>{S.done=d?S.done.filter(x=>x!=S.wk):[...S.done,S.wk];save();render()};
+m.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{S.wk=+b.dataset.w;save();render()});}
+if(S.tab=="patterns"){m.innerHTML=`<div class="panel"><h2>The six patterns side by side</h2><div class="tw"><table><tr><th>Pattern</th><th>Category</th><th>Problem solved</th><th>Participants</th></tr>${patterns.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</table></div>
+<h3>Quick discriminators</h3><ul><li>Same interface, controls access: <b>Proxy</b>. Different interface: <b>Adapter</b>.</li><li>Fixed steps in a parent class, subclasses fill in: <b>Template Method</b>. Director sequences builders: <b>Builder</b>.</li><li>Many similar objects, memory problem: <b>Flyweight</b>.</li><li>One change, many dependents: <b>Observer</b>.</li></ul>
+<h3>Observer skeleton</h3><pre>interface Subject  { addObserver(Observer o); removeObserver(Observer o); notifyObservers(); }
+interface Observer { void update(DeliveryState s); }</pre></div>`}
+if(S.tab=="jamanon"){m.innerHTML=`<div class="panel"><h2>Jamanon delivery system</h2><p class="meta">Tick each requirement as you verify it in the code.</p>${frs.map((f,i)=>`<label class="chk"><input type="checkbox" data-f="${i}" ${S.fr.includes(i)?"checked":""}><span>${f}</span></label>`).join("")}
+<h3>The four tasks</h3>${tasks.map(t=>`<details style="margin:8px 0"><summary><b>${t[0]}</b></summary><p>${t[1]}</p></details>`).join("")}</div>`;
+m.querySelectorAll("[data-f]").forEach(c=>c.onchange=()=>{const i=+c.dataset.f;S.fr=c.checked?[...S.fr,i]:S.fr.filter(x=>x!=i);save()});}
+if(S.tab=="cards"){const c=cards[S.fc],k=S.fcKnown.includes(S.fc);
+m.innerHTML=`<p class="meta">Card ${S.fc+1} of ${cards.length}. Tap the card to flip.</p><button class="fc" id="fc" aria-label="Flip card">${S.fcFlip?c[1]:c[0]}<small>${S.fcFlip?"definition":"term"}${k?" · known":""}</small></button>
+<div class="row"><button class="btn alt" id="pv">Previous</button><button class="btn alt" id="nx">Next</button><button class="btn" id="kn">${k?"Unmark known":"I know this"}</button></div>`;
+$("#fc").onclick=()=>{S.fcFlip=!S.fcFlip;render()};
+const go=d=>{S.fc=(S.fc+d+cards.length)%cards.length;S.fcFlip=false;render()};
+$("#pv").onclick=()=>go(-1);$("#nx").onclick=()=>go(1);
+$("#kn").onclick=()=>{S.fcKnown=k?S.fcKnown.filter(x=>x!=S.fc):[...S.fcKnown,S.fc];save();render()};}
+if(S.tab=="quiz"){
+if(S.qdone){m.innerHTML=`<div class="panel"><h2>Score: ${S.qscore} / ${quiz.length}</h2><p>${S.qscore>=9?"Exam ready on these topics.":S.qscore>=6?"Solid. Revisit the weeks behind your misses.":"Go back through the week summaries, then retry."}</p><button class="btn" id="rt">Retry quiz</button></div>`;
+$("#rt").onclick=()=>{S.qi=0;S.qscore=0;S.qans=null;S.qdone=false;render()};}
+else{const q=quiz[S.qi];
+m.innerHTML=`<div class="panel"><p class="meta">Question ${S.qi+1} of ${quiz.length}</p><h2 style="font-size:20px">${q[0]}</h2>${q[1].map((o,i)=>`<button class="opt ${S.qans==null?"":i==q[2]?"ok":i==S.qans?"bad":""}" data-o="${i}" ${S.qans!=null?"disabled":""}>${o}</button>`).join("")}
+${S.qans!=null?`<div class="ans">${S.qans==q[2]?"Correct. ":"Not quite. "}${q[3]}</div><div class="row"><button class="btn" id="nq">${S.qi==quiz.length-1?"See score":"Next question"}</button></div>`:""}</div>`;
+m.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{S.qans=+b.dataset.o;if(S.qans==q[2])S.qscore++;render()});
+const n=$("#nq");if(n)n.onclick=()=>{S.qans=null;if(S.qi==quiz.length-1)S.qdone=true;else S.qi++;render()};}}
+$("#tabs").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render()});
+prog();}
+render();
+</script>
+</body>
+</html>
