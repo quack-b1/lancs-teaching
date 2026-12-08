@@ -4,9 +4,10 @@ title: Software Design
 permalink: /software-design/
 ---
 
-# Software
 
-{% assign module_notes = site.pages | where_exp: "page", "page.path contains 'software-design/notes/'" | sort: "title" %}
+{% assign module_notes = site.pages
+    | where_exp: "page", "page.path contains 'software-design/notes/'"
+    | sort: "weight" %}
 
 {% if module_notes.size > 0 %}
 ## Notes
