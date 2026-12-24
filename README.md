@@ -1,4 +1,4 @@
-[![Made by: Ali Abdou](https://img.shields.io/badge/Made%20by-Ali%20Abdou-green)](https://github.com/quack-b1) [![Last updated](https://img.shields.io/badge/last%20updated-2026--12--20-blue)](https://github.com/quack-b1/lancs-teaching/commits/main) [![pages-build-deployment](https://github.com/quack-b1/lancs-teaching/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/quack-b1/lancs-teaching/actions/workflows/pages/pages-build-deployment)
+[![Made by: Ali Abdou](https://img.shields.io/badge/Made%20by-Ali%20Abdou-green)](https://github.com/quack-b1) [![Last updated](https://img.shields.io/badge/last%20updated-2026--12--24-blue)](https://github.com/quack-b1/lancs-teaching/commits/main) [![pages-build-deployment](https://github.com/quack-b1/lancs-teaching/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/quack-b1/lancs-teaching/actions/workflows/pages/pages-build-deployment)
 # lancs-teaching
 This repository is intended for public use. It includes personal study notes and the active remodeling of workshops for the undergraduate SCC module "Digital Systems" at Lancaster University, Leipzig.
 
