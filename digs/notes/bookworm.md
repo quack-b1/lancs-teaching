@@ -18,7 +18,7 @@ Bookworm concepts are theoretical components of the module that have been and wi
 
 - **Two's Complement vs. Excess 𝑛 (Ordering):** Excess 𝑛 maintains the standard numerical ordering of binary numbers, simply shifting all values by 𝑛. Two's complement does not maintain this ordering because the Most Significant Bit (MSB) acts as a negative weight, meaning negative numbers begin with 1 and positive numbers begin with 0.
 
-- **Floating-Point Inaccuracy:** Real-valued decimal fractions (like 0.1, 0.2, 0.03) cannot always be represented accurately in binary floating-point formats5. Consequently, an equality check like `if (0.1 + 0.2 == 0.3)` might fail because rounding errors cause the internal representation to be something like `0.10000001`.
+- **Floating-Point Inaccuracy:** Real-valued decimal fractions (like 0.1, 0.2, 0.03) cannot always be represented accurately in binary floating-point formats. Consequently, an equality check like `if (0.1 + 0.2 == 0.3)` might fail because rounding errors cause the internal representation to be something like `0.10000001`.
 
 - **IEEE 754 Normalisation:** The mantissa in IEEE 754 is normalised to a `1.xxx...` format. Because the leading bit is always `1`, it is left implicit and not stored, saving 1 bit of memory.
 
