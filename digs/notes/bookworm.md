@@ -25,7 +25,7 @@ Bookworm concepts are theoretical components of the module that have been and wi
 
 ## Digital Logic & Circuits
 
-- **Half Adder vs. Full Adder:** A half adder adds two bits together but does not account for a carry-in bit8. A full adder adds three bits (the two input bits plus a carry-in bit). We typically use full adders in arithmetic circuits because they can be chained together in sequence to add numbers of any bit-length.
+- **Half Adder vs. Full Adder:** A half adder adds two bits together but does not account for a carry-in bit. A full adder adds three bits (the two input bits plus a carry-in bit). We typically use full adders in arithmetic circuits because they can be chained together in sequence to add numbers of any bit-length.
 
 - **Arithmetic vs. Logical Shift:** A logical shift moves all bits left or right, shifting `0`s into the empty spaces. An arithmetic shift performs the same action but preserves the sign bit (the MSB), meaning it can be used to multiply or divide both positive and negative integers in Two's complement.
 
